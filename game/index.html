@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhyme &amp; Reason — the rhyme-chain word game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div class="brand">RHYME <span class="amp">&amp;</span> REASON</div>
+    <div class="tagline">Every answer becomes the next riddle.</div>
+  </header>
+
+  <section id="screen-title" class="screen">
+    <h1>Rhyme <span class="amp">&amp;</span> Reason</h1>
+    <p class="lede">A word game in one chain. Rhyme the word, mind the letter, and keep the
+    chain alive before the clock runs out.</p>
+    <div class="rules">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Read the riddle.</strong> The game shows a word — say, <em>NIGHT</em> — and a letter, say, <em>F</em>.</li>
+        <li><strong>Answer with a rhyme.</strong> Type a word that rhymes with it <em>and</em> starts with that letter — <em>FLIGHT</em>.</li>
+        <li><strong>Your answer becomes the next riddle.</strong> <em>FLIGHT</em> is now the word to rhyme, with a new letter. The chain grows, the clock gains 4 seconds, and the points grow with it.</li>
+      </ol>
+      <p class="twist"><strong>The twist:</strong> you never pick the next word — your own answers
+      choose it. A short chain is easy; a long chain is a tightrope, because every answer has to
+      rhyme <em>and</em> start with the letter you are given.</p>
+      <p class="controls"><strong>Controls:</strong> type letters on your keyboard, Enter to submit,
+      Backspace to take a letter back, Escape to clear. The on-screen keys work with the mouse.
+      Skip (3 per run) trades 15 points and your chain for a fresh riddle. A wrong answer costs
+      5 points and 2 seconds. The run ends when the clock hits zero.</p>
+    </div>
+    <button id="btn-start" class="big-btn" type="button">Start the chain</button>
+    <p id="best-line" class="best"></p>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <div id="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">CHAIN</span><span id="hud-chain" class="hud-value">0</span></div>
+      <div class="hud-box clock-box"><span class="hud-label">TIME <span id="hud-time-text">25.0s</span></span><span class="clock-bar"><span id="hud-time-fill"></span></span></div>
+      <div class="hud-box"><span class="hud-label">SKIPS</span><span id="hud-skips" class="hud-value">3 left</span></div>
+    </div>
+
+    <div id="riddle-card">
+      <div class="riddle-label">Rhyme this word</div>
+      <div id="target-word">—</div>
+      <div class="letter-row">and start it with <span id="letter-badge">?</span></div>
+    </div>
+
+    <div id="chain-ribbon" class="empty"></div>
+    <div id="typed-tiles" aria-label="Your word"></div>
+    <p id="feedback" class="feedback info"></p>
+    <div id="keyboard"></div>
+    <div class="play-buttons">
+      <button id="btn-submit" class="btn" type="button">Submit ⏎</button>
+      <button id="btn-skip" class="btn" type="button">Skip (3)</button>
+      <button id="btn-help" class="btn" type="button">How to play</button>
+      <button id="btn-restart-play" class="btn" type="button">New game</button>
+    </div>
+  </section>
+
+  <section id="screen-over" class="screen" hidden>
+    <h2>Time&rsquo;s up!</h2>
+    <p class="lede">The clock ran out — but the chain is yours to beat.</p>
+    <div id="final-board">
+      <div class="final-box"><span class="hud-label">FINAL SCORE</span><span id="final-score" class="final-value">0</span></div>
+      <div class="final-box"><span class="hud-label">LONGEST CHAIN</span><span id="final-chain" class="final-value">0</span></div>
+      <div class="final-box"><span class="hud-label">WORDS PLAYED</span><span id="final-words" class="final-value">0</span></div>
+      <div class="final-box"><span class="hud-label">LONGEST WORD</span><span id="final-longest" class="final-value">—</span></div>
+    </div>
+    <h3>Your chain</h3>
+    <div id="over-chain-list"></div>
+    <button id="btn-again" class="big-btn" type="button">Play again</button>
+  </section>
+
+  <div id="help-overlay" hidden>
+    <div class="help-card">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Read the riddle.</strong> A word and a letter are shown.</li>
+        <li><strong>Answer with a rhyme.</strong> Type a word that rhymes with it <em>and</em> starts with that letter.</li>
+        <li><strong>Your answer becomes the next riddle.</strong> The chain grows, the clock gains 4 seconds, the points grow with it.</li>
+      </ol>
+      <p><strong>Controls:</strong> type letters, Enter to submit, Backspace to take a letter back,
+      Escape to clear. The on-screen keys work with the mouse. Skip (3 per run) trades 15 points
+      and your chain for a fresh riddle. A wrong answer costs 5 points and 2 seconds. The run ends
+      when the clock hits zero.</p>
+      <button id="btn-close-help" class="btn" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
